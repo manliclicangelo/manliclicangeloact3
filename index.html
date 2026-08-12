@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sort the Entered Array</title>
+</head>
+<body bgcolor="#ffe6f0" text="#b5179e">
+
+    <table align="center" width="400" bgcolor="#ffffff" cellpadding="20" cellspacing="0" border="1" bordercolor="#ffb3c6">
+        <tr>
+            <td align="center">
+                <h2 style="color: #d63384;">Sort the Entered Array</h2>
+
+                <p align="left">
+                    <b>Enter array values:</b><br>
+                    <input type="text" id="userInput" value="45, 12, 89, 2, 23" size="35">
+                </p>
+
+                <br>
+                <button onclick="processSorting()">Sort Array</button>
+
+                <br><br>
+                <hr color="#ffb3c6">
+
+                <div id="results" style="display: none;">
+                    <h3 style="color: #d63384;">Original Array</h3>
+                    <div id="originalList" align="left"></div>
+
+                    <h3 style="color: #d63384;">Sorted Array</h3>
+                    <div id="sortedList" align="left"></div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <script>
+    function processSorting() {
+        let inputVal = document.getElementById("userInput").value;
+        
+        if (!inputVal.trim()) {
+            alert("Please enter numbers first!");
+            return;
+        }
+
+        let rawArray = inputVal.split(",");
+        let arr = [];
+        
+        for (let i = 0; i < rawArray.length; i++) {
+            let num = Number(rawArray[i].trim());
+            if (!isNaN(num)) {
+                arr.push(num);
+            }
+        }
+
+        let originalList = document.getElementById("originalList");
+        originalList.innerHTML = "";
+        for (let i = 0; i < arr.length; i++) {
+            originalList.innerHTML += "<p>Index " + i + ": <b>" + arr[i] + "</b></p>";
+        }
+
+        let sortedArr = [];
+        for (let i = 0; i < arr.length; i++) {
+            sortedArr.push(arr[i]);
+        }
+
+        for (let i = 0; i < sortedArr.length - 1; i++) {
+            for (let j = 0; j < sortedArr.length - 1 - i; j++) {
+                if (sortedArr[j] > sortedArr[j + 1]) {
+                    let temp = sortedArr[j];
+                    sortedArr[j] = sortedArr[j + 1];
+                    sortedArr[j + 1] = temp;
+                }
+            }
+        }
+
+        let sortedList = document.getElementById("sortedList");
+        sortedList.innerHTML = "";
+        for (let i = 0; i < sortedArr.length; i++) {
+            sortedList.innerHTML += "<p>Index " + i + ": <b>" + sortedArr[i] + "</b></p>";
+        }
+
+        document.getElementById("results").style.display = "block";
+    }
+    </script>
+
+</body>
+</html>
